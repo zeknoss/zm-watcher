@@ -1,0 +1,12 @@
+services:
+  zmwatcher:
+    container_name: zm-watcher
+    platform: linux/arm64
+    image: git.burakgurbuz.com/registry/zm-watcher
+    restart: unless-stopped
+    volumes:
+      - /path-to-events-dir:/events
+    environment:
+      - TZ=Europe/Istanbul
+      - TELEGRAM_TOKEN="your_telegram_token"
+      - TELEGRAM_CHAT_ID="your_telegram_chat_id"
